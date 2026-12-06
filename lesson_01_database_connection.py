@@ -11,6 +11,7 @@ def create_cursor(conn):
     cursor = conn.cursor()
     return cursor
 
+
 def student_table(conn):
     """CREATE STUDENT TABLE"""
     cursor = create_cursor(conn)
@@ -28,21 +29,14 @@ def student_table(conn):
     finally:
         conn.commit()
 
+
 def add_values(conn,name,email,gender,course):
-    """Inserting values to a table"""
+    """insert values into tables"""
     cursor = create_cursor(conn)
-    
-    try:
-        cursor.execute(
-            """INSERT INTO students(name,email,gender,course)VALUES(?,?,?,?)"""
-        )
-        conn.commit()
-        print("student added successfully!")
-    except sqlite3.Error as error:
-        print("the email you entered is already exists!")
-        conn.rollback()
-        print("Database error:",error)
-        
+    cursor.execute(
+        """INSERT INTO students(name,email,gender,course) VALUES(?,?,?,?)""",(name,email,gender,course)
+    )
+    conn.commit()
         
 def all_student(conn):
     """get all students"""
